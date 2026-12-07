@@ -6,7 +6,7 @@ import { site } from './data/site.mjs';
 import { projects, legacyProjectSlugs, legacyProjectIds } from './data/projects.mjs';
 import { rentCategories } from './data/rent.mjs';
 import { news } from './data/content.mjs';
-import { ctx, layout, logoMark, icons, esc } from './lib.mjs';
+import { ctx, layout, logoMark, icons, esc, PREVIEW } from './lib.mjs';
 import { home } from './pages/home.mjs';
 import { about, servicesPage, documentsPage, careersPage, tendersPage, contactsPage } from './pages/company.mjs';
 import { projectsPage, projectPage, rentPage, rentCategoryPage, newsPage, newsItemPage, blogPage, blogItemPage, articles } from './pages/catalog.mjs';
@@ -40,16 +40,18 @@ page('tenders/', tendersPage);
 page('contacts/', contactsPage);
 
 // 404 (absolute links so it works from any URL)
-write('404.html', layout(ctx('404.html'), {
+const c404 = ctx('404.html');
+const html404 = layout(c404, {
   title: 'Сторінку не знайдено',
   description: 'Сторінку не знайдено. Перейдіть на головну сторінку компанії РОМБ.',
   body: `<section class="section notfound"><div class="container stack" style="--stack:20px">
     <div class="notfound__code" aria-hidden="true">404</div>
     <h1 class="h2">Сторінку не знайдено</h1>
     <p class="lead" style="margin-inline:auto">Можливо, адресу змінено після оновлення сайту. Скористайтеся меню або перейдіть до основних розділів.</p>
-    <div class="btn-row" style="justify-content:center"><a class="btn" href="/">На головну ${icons.arrow}</a><a class="btn btn--outline" href="/projects/">Проекти</a><a class="btn btn--outline" href="/contacts/">Контакти</a></div>
+    <div class="btn-row" style="justify-content:center"><a class="btn" href="${c404.u('')}">На головну ${icons.arrow}</a><a class="btn btn--outline" href="${c404.u('projects/')}">Проекти</a><a class="btn btn--outline" href="${c404.u('contacts/')}">Контакти</a></div>
   </div></section>`,
-}).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'));
+});
+write('404.html', PREVIEW ? html404 : html404.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'));
 
 // sitemap & robots
 const today = new Date().toISOString().slice(0, 10);
@@ -58,7 +60,10 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map((p) => `  <url><loc>${site.domain}/${p}</loc><lastmod>${today}</lastmod><priority>${p === '' ? '1.0' : p.split('/').filter(Boolean).length === 1 ? '0.8' : '0.6'}</priority></url>`).join('\n')}
 </urlset>
 `);
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /send.php\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+writeFileSync(
+  join(OUT, 'robots.txt'),
+  PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /send.php\n\nSitemap: ${site.domain}/sitemap.xml\n`,
+);
 
 // Brand assets
 mkdirSync(join(OUT, 'assets/img'), { recursive: true });

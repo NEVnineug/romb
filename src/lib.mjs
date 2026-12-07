@@ -20,11 +20,18 @@ export const fmtDate = (iso) => {
 };
 
 // ---------- page context ----------
+// Build environment:
+//   BASE_PATH    — URL prefix the site is served under (default '/'; GitHub Pages project site: '/romb/').
+//                  Only the 404 page needs it: every other page uses relative links.
+//   SITE_PREVIEW — '1' for a test copy (e.g. GitHub Pages): pages get noindex so they never compete with romb.company.
+export const BASE_PATH = ('/' + (process.env.BASE_PATH || '/').replace(/^\/+|\/+$/g, '') + '/').replace(/\/+/g, '/');
+export const PREVIEW = process.env.SITE_PREVIEW === '1';
+
 export function ctx(path) {
   // path like 'projects/parus/' or '' (home) or '404.html'
   const depth = path === '404.html' ? 0 : path.split('/').filter(Boolean).length;
   const abs = path === '404.html';
-  const r = abs ? '/' : '../'.repeat(depth);
+  const r = abs ? BASE_PATH : '../'.repeat(depth);
   const u = (p = '') => (r + p) || './';
   const asset = (p) => `${r}assets/${p}`;
   return { path, r, u, asset, canonical: site.domain + '/' + (path === 'index.html' ? '' : path) };
@@ -193,7 +200,7 @@ export function layout(c, { title, description, active = '', body, ld = [], ogIm
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${attr(description)}">
+${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<meta name="description" content="${attr(description)}">
 <link rel="canonical" href="${c.canonical}">
 <meta name="theme-color" content="#141619">
 <meta property="og:type" content="${ogType}">
