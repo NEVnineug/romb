@@ -30,9 +30,9 @@ const marquee = (items, cls = '') => {
 
 export function home(c) {
   const heroSlides = [
-    { p: projects.find((p) => p.slug === 'park-arena'), img: 'photos/photos_5/f/20210923_125549_DSC_4194.jpg' },
-    { p: projects.find((p) => p.slug === 'parus-park'), img: projects.find((p) => p.slug === 'parus-park').hero[0] },
-    { p: projects.find((p) => p.slug === 'parus-smart'), img: projects.find((p) => p.slug === 'parus-smart').hero[1] },
+    { p: projects.find((p) => p.slug === 'park-arena'), img: 'photos/photos_3/f/20210923_125505_DSC_4190.jpg', pos: '70% 40%' },
+    { p: projects.find((p) => p.slug === 'royal-park'), img: 'photos/photos_3/f/20211004_133209_DSC_4243.jpg', pos: '88% 50%' },
+    { p: projects.find((p) => p.slug === 'waldhausen'), img: 'photos/photos_3/f/20211015_111918_DSC_4293 (1).JPG', pos: '75% 50%' },
   ];
   const featured = projects.filter((p) => p.featured && p.featured <= 6);
   const shown = [...featured].sort((a, b) => a.featured - b.featured);
@@ -42,7 +42,7 @@ export function home(c) {
   ];
 
   const parkArena = projects.find((p) => p.slug === 'park-arena');
-  const statImg = heroSlides[0].img;
+  const statImg = 'photos/photos_5/f/20210923_125549_DSC_4194.jpg';
   const statTile = (st, i) => {
     const m = st.value.match(/^([\d\s]+)(.*)$/);
     const num = m ? m[1].trim() : st.value;
@@ -58,9 +58,9 @@ export function home(c) {
   <div class="hero__slides" data-parallax>
     ${heroSlides
       .map(
-        (s, i) => `<div class="hero__slide${i === 0 ? ' is-active' : ''}" data-href="${c.u(`projects/${s.p.slug}/`)}" data-title="${attr(s.p.title)}" data-meta="${attr(s.p.city + ' · ' + s.p.kind)}">${img(c, s.img, {
+        (s, i) => `<div class="hero__slide${i === 0 ? ' is-active' : ''}" data-href="${c.u(`projects/${s.p.slug}/`)}" data-title="${attr(s.p.title)}" data-meta="${attr('Наш об’єкт · ' + s.p.city)}" style="--pos:${s.pos}">${img(c, s.img, {
           alt: `${s.p.title}, ${s.p.city}`,
-          sizes: 'max(100vw, 150vh)',
+          sizes: '(orientation: portrait) 170vh, 100vw',
           priority: i === 0,
           lazy: i !== 0,
         })}</div>`,
@@ -71,23 +71,20 @@ export function home(c) {
     <div class="hero__content">
       <span class="eyebrow">Проектно-будівельна компанія · Львів · з 2007 року</span>
       <h1 class="hero__title" data-split>Проектуємо та будуємо будинки, в&nbsp;яких <em>хочеться жити</em></h1>
-      <div class="hero__bottom">
-        <p class="hero__lead">Повний цикл робіт — від передпроектних досліджень і проектної документації до будівництва та здачі об’єкта в експлуатацію. Власна команда, власна техніка, власна відповідальність.</p>
-        <div class="btn-row">
-          <button class="btn" type="button" data-request="Обговорити проект" data-title="Обговорити проект">Обговорити проект ${icons.arrow}</button>
-          <a class="btn btn--glass" href="${c.u('projects/')}">Дивитися проекти</a>
-        </div>
+      <p class="hero__lead">Повний цикл робіт — від передпроектних досліджень і проектної документації до будівництва та здачі об’єкта в експлуатацію. Власна команда, власна техніка, власна відповідальність.</p>
+      <div class="btn-row hero__actions">
+        <button class="btn" type="button" data-request="Обговорити проект" data-title="Обговорити проект">Обговорити проект ${icons.arrow}</button>
+        <a class="btn btn--glass" href="${c.u('projects/')}">Дивитися проекти</a>
       </div>
     </div>
     <div class="hero__aside">
-      <a class="hero__card" href="${c.u(`projects/${heroSlides[0].p.slug}/`)}" data-hero-caption><small>${esc(heroSlides[0].p.city + ' · ' + heroSlides[0].p.kind)}</small><strong>${esc(heroSlides[0].p.title)}</strong><span class="hero__card-go" aria-hidden="true">${icons.arrowUR}</span></a>
       <div class="hero__controls">
         <span class="hero__count" aria-hidden="true"><b data-hero-index>01</b> / 0${heroSlides.length}</span>
         <div class="hero__dots" role="group" aria-label="Слайди">${heroSlides.map((s, i) => `<button type="button" aria-label="Показати ${attr(s.p.title)}" aria-current="${i === 0}"><i></i></button>`).join('')}</div>
       </div>
+      <a class="hero__card" href="${c.u(`projects/${heroSlides[0].p.slug}/`)}" data-hero-caption><small>${esc('Наш об’єкт · ' + heroSlides[0].p.city)}</small><strong>${esc(heroSlides[0].p.title)}</strong><span class="hero__card-go" aria-hidden="true">${icons.arrowUR}</span></a>
     </div>
   </div>
-  <a class="hero__scroll" href="#intro" aria-label="Гортати до змісту"><span></span></a>
 </section>
 
 <section class="section intro" id="intro" aria-labelledby="intro-title">

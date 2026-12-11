@@ -157,7 +157,7 @@
     const par = $('[data-parallax]', hero);
     if (par && !reduceMotion) {
       let t = false;
-      const upd = () => { t = false; const y = window.scrollY; if (y < window.innerHeight * 1.2) par.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0)`; };
+      const upd = () => { t = false; const y = Math.max(0, window.scrollY); if (y < hero.offsetHeight * 1.2) par.style.transform = `translate3d(0, ${Math.min(y * 0.14, par.offsetHeight * 0.095).toFixed(1)}px, 0)`; };
       window.addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
     }
   }
