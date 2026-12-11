@@ -27,23 +27,17 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти до змісту</a>
-<aside class="topbar" aria-label="Швидкі посилання та контакти">
-  <div class="container">
-    <nav aria-label="Додаткова навігація"><a href="../../documents/">Документи</a><a href="../../careers/">Вакансії</a><a href="../../tenders/">Тендери</a><a href="../../blog/">Блог</a></nav>
-    <div class="topbar__contacts">
-      <a href="tel:+380738088881"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>+38 073 808-88-81</a><a href="tel:+380673132435"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>+38 067 313-24-35</a>
-      <a href="mailto:r_project-build@ukr.net"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>r_project-build@ukr.net</a>
-    </div>
-  </div>
-</aside>
-<header class="header">
-  <div class="container header__inner">
+<header class="header" data-header>
+  <div class="header__bar">
     <a class="logo" href="../../" aria-label="РОМБ — проектно-будівельна компанія, на головну"><svg class="logo__mark" viewBox="0 0 330 370" aria-hidden="true" focusable="false"><g fill="none" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
 <path d="M26.5 181.5L10 165 165 10l155 155-155 155L43.5 198.5" stroke="currentColor"/>
 <path d="M304.5 197.5L318 210 165 360 15 210 165 58 287.5 180.5" stroke="#E50003"/></g></svg><span class="logo__word"><span class="logo__name">РОМБ</span><span class="logo__sub">Проектно-будівельна<br>компанія</span></span></a>
-    <nav class="nav" aria-label="Головна навігація"><ul><li><a href="../../about/">Про компанію</a></li><li><a href="../../services/">Послуги</a></li><li><a href="../../projects/">Проекти</a></li><li><a href="../../rent/" aria-current="page">Оренда техніки</a></li><li><a href="../../news/">Новини</a></li><li><a href="../../contacts/">Контакти</a></li></ul></nav>
+    <nav class="nav" aria-label="Головна навігація"><ul><li><a href="../../about/">Про компанію</a></li><li><a href="../../services/">Послуги</a></li><li><a href="../../projects/">Проекти</a></li><li><a href="../../rent/" aria-current="page">Оренда техніки</a></li><li><a href="../../news/">Новини</a></li><li><a href="../../contacts/">Контакти</a></li><li class="nav__more"><details class="more">
+      <summary>Ще <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="chev"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="more__panel"><ul><li><a href="../../documents/">Документи</a></li><li><a href="../../careers/">Вакансії</a></li><li><a href="../../tenders/">Тендери</a></li><li><a href="../../blog/">Блог</a></li></ul></div>
+    </details></li></ul></nav>
     <div class="header__cta">
-      <a class="icon-btn icon-btn--phone" href="tel:+380738088881" aria-label="Зателефонувати +38 073 808-88-81"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg></a>
+      <a class="header__phone" href="tel:+380738088881" aria-label="Зателефонувати +38 073 808-88-81"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg><span>+38 073 808-88-81</span></a>
       <button class="btn btn--sm" type="button" data-request="" data-title="Зв’язатися з нами">Зв’язатися</button>
       <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><span></span></button>
     </div>
@@ -51,12 +45,12 @@
 </header>
 <div class="mnav" id="mnav">
   <div class="mnav__inner">
-    <ul class="mnav__main"><li><a href="../../about/">Про компанію<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="../../services/">Послуги<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="../../projects/">Проекти<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="../../rent/" aria-current="page">Оренда техніки<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="../../news/">Новини<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li><li><a href="../../contacts/">Контакти<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li></ul>
+    <ul class="mnav__main"><li style="--i:0"><a href="../../about/"><span class="mnav__n">01</span>Про компанію<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow-ur"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li><li style="--i:1"><a href="../../services/"><span class="mnav__n">02</span>Послуги<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow-ur"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li><li style="--i:2"><a href="../../projects/"><span class="mnav__n">03</span>Проекти<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow-ur"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li><li style="--i:3"><a href="../../rent/" aria-current="page"><span class="mnav__n">04</span>Оренда техніки<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow-ur"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li><li style="--i:4"><a href="../../news/"><span class="mnav__n">05</span>Новини<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow-ur"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li><li style="--i:5"><a href="../../contacts/"><span class="mnav__n">06</span>Контакти<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow-ur"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li></ul>
     <div class="mnav__sub"><a href="../../documents/">Документи</a><a href="../../careers/">Вакансії</a><a href="../../tenders/">Тендери</a><a href="../../blog/">Блог</a></div>
     <div class="mnav__contacts">
       <a href="tel:+380738088881">+38 073 808-88-81</a><a href="tel:+380673132435">+38 067 313-24-35</a>
       <a href="mailto:r_project-build@ukr.net">r_project-build@ukr.net</a>
-      <span style="color:var(--on-dark-muted)">м. Львів, вул. Шевченка, 317 · <span style="white-space:nowrap">Пн–Пт 8:30–17:00</span></span>
+      <span>м. Львів, вул. Шевченка, 317 · <span style="white-space:nowrap">Пн–Пт 8:30–17:00</span></span>
     </div>
     <button class="btn" type="button" data-request="" data-title="Зв’язатися з нами">Залишити заявку <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
   </div>
@@ -68,12 +62,14 @@
   <svg class="diamonds page-hero__deco" viewBox="0 0 400 440" aria-hidden="true" focusable="false"><path d="M200 12 388 200 200 388 12 200z" stroke="rgba(26,28,31,.14)"/><path d="M200 52 384 236 200 420 16 236z" stroke="rgba(229,0,3,.55)"/></svg>
   <div class="container">
     <div class="page-hero__inner">
-      <nav aria-label="Навігаційний ланцюжок"><ol class="crumbs"><li><a href="../../">Головна</a></li><li><a href="../../rent/">Оренда техніки</a></li><li><span aria-current="page">Самоскиди</span></li></ol></nav>
-      <span class="eyebrow">Оренда спецтехніки</span>
-      <h1 class="h1">Оренда самоскидів</h1>
-      <p class="lead">2 одиниці техніки з оператором. Ціни вказані за даними компанії; точну вартість менеджер розрахує з урахуванням терміну, доставки та обсягу робіт.</p>
-      <div class="toc-tabs"><a class="chip" href="../../rent/tower-cranes/">Баштові крани</a><a class="chip" href="../../rent/truck-cranes/">Автокрани</a><a class="chip" href="../../rent/manipulators/">Крани-маніпулятори</a><a class="chip" href="../../rent/trucks/">Вантажні автомобілі</a><a class="chip" href="../../rent/dump-trucks/" aria-current="page">Самоскиди</a><a class="chip" href="../../rent/excavators/">Екскаватори</a><a class="chip" href="../../rent/concrete-pumps/">Бетононасоси</a><a class="chip" href="../../rent/aerial-platforms/">Вишки-підйомники</a><a class="chip" href="../../rent/concrete-mixers/">Бетонозмішувачі</a></div>
+      <div class="page-hero__head">
+        <nav aria-label="Навігаційний ланцюжок"><ol class="crumbs"><li><a href="../../">Головна</a></li><li><a href="../../rent/">Оренда техніки</a></li><li><span aria-current="page">Самоскиди</span></li></ol></nav>
+        <span class="eyebrow">Оренда спецтехніки</span>
+        <h1 class="h1" data-split>Оренда самоскидів</h1>
+      </div>
+      <div class="page-hero__side" data-reveal><p class="lead">2 одиниці техніки з оператором. Ціни вказані за даними компанії; точну вартість менеджер розрахує з урахуванням терміну, доставки та обсягу робіт.</p><div class="toc-tabs"><a class="chip" href="../../rent/tower-cranes/">Баштові крани</a><a class="chip" href="../../rent/truck-cranes/">Автокрани</a><a class="chip" href="../../rent/manipulators/">Крани-маніпулятори</a><a class="chip" href="../../rent/trucks/">Вантажні автомобілі</a><a class="chip" href="../../rent/dump-trucks/" aria-current="page">Самоскиди</a><a class="chip" href="../../rent/excavators/">Екскаватори</a><a class="chip" href="../../rent/concrete-pumps/">Бетононасоси</a><a class="chip" href="../../rent/aerial-platforms/">Вишки-підйомники</a><a class="chip" href="../../rent/concrete-mixers/">Бетонозмішувачі</a></div></div>
     </div>
+    
   </div>
 </section>
 <section class="section" style="padding-top:clamp(36px,4vw,56px)">
@@ -132,35 +128,41 @@
 </section>
 </main>
 <footer class="footer on-dark">
-  <div class="container">
-    <div class="footer__top">
-      <div class="footer__about">
-        <a class="logo" href="../../" aria-label="РОМБ — проектно-будівельна компанія, на головну"><svg class="logo__mark" viewBox="0 0 330 370" aria-hidden="true" focusable="false"><g fill="none" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
+  <div class="footer__sheet blueprint">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__about">
+          <a class="logo" href="../../" aria-label="РОМБ — проектно-будівельна компанія, на головну"><svg class="logo__mark" viewBox="0 0 330 370" aria-hidden="true" focusable="false"><g fill="none" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
 <path d="M26.5 181.5L10 165 165 10l155 155-155 155L43.5 198.5" stroke="currentColor"/>
 <path d="M304.5 197.5L318 210 165 360 15 210 165 58 287.5 180.5" stroke="#E50003"/></g></svg><span class="logo__word"><span class="logo__name">РОМБ</span><span class="logo__sub">Проектно-будівельна<br>компанія</span></span></a>
-        <p>Проектування, будівництво та реконструкція житлових, офісних, торгових, готельних і виробничих будівель. На ринку з 2007 року.</p>
+          <p>Проектування, будівництво та реконструкція житлових, офісних, торгових, готельних і виробничих будівель. На ринку з 2007 року.</p>
+          <button class="btn btn--white btn--sm" type="button" data-request="" data-title="Зв’язатися з нами">Залишити заявку <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" class="arrow"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div>
+          <h2>Компанія</h2>
+          <ul><li><a href="../../about/">Про компанію</a></li><li><a href="../../services/">Послуги</a></li><li><a href="../../projects/">Проекти</a></li><li><a href="../../documents/">Документи та сертифікати</a></li></ul>
+        </div>
+        <div>
+          <h2>Корисне</h2>
+          <ul><li><a href="../../rent/">Оренда спецтехніки</a></li><li><a href="../../news/">Новини</a></li><li><a href="../../blog/">Блог</a></li><li><a href="../../careers/">Вакансії</a></li><li><a href="../../tenders/">Тендери</a></li><li><a href="../../contacts/">Контакти</a></li></ul>
+        </div>
+        <div class="footer__contacts">
+          <h2>Контакти</h2>
+          <ul>
+            <li><a class="big" href="tel:+380738088881">+38 073 808-88-81</a></li><li><a class="big" href="tel:+380673132435">+38 067 313-24-35</a></li>
+            <li><a href="mailto:r_project-build@ukr.net">r_project-build@ukr.net</a></li>
+            <li>м. Львів, вул. Шевченка, 317</li>
+            <li>Пн–Пт: 8:30 – 17:00</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Компанія</h2>
-        <ul><li><a href="../../about/">Про компанію</a></li><li><a href="../../services/">Послуги</a></li><li><a href="../../projects/">Проекти</a></li><li><a href="../../documents/">Документи та сертифікати</a></li></ul>
+      <div class="footer__word" aria-hidden="true"><svg class="footer__mark" viewBox="0 0 330 370" aria-hidden="true" focusable="false"><g fill="none" stroke-width="15" stroke-linecap="butt" stroke-linejoin="miter">
+<path d="M26.5 181.5L10 165 165 10l155 155-155 155L43.5 198.5" stroke="currentColor"/>
+<path d="M304.5 197.5L318 210 165 360 15 210 165 58 287.5 180.5" stroke="#E50003"/></g></svg><span>РОМБ</span></div>
+      <div class="footer__bottom">
+        <span>© 2007–<span data-year>2026</span> Проектно-будівельна компанія «РОМБ»</span>
+        <span>Поштова адреса: 79069, м. Львів, а/с 3471</span>
       </div>
-      <div>
-        <h2>Корисне</h2>
-        <ul><li><a href="../../rent/">Оренда спецтехніки</a></li><li><a href="../../news/">Новини</a></li><li><a href="../../blog/">Блог</a></li><li><a href="../../careers/">Вакансії</a></li><li><a href="../../tenders/">Тендери</a></li><li><a href="../../contacts/">Контакти</a></li></ul>
-      </div>
-      <div class="footer__contacts">
-        <h2>Контакти</h2>
-        <ul>
-          <li><a class="big" href="tel:+380738088881">+38 073 808-88-81</a></li><li><a class="big" href="tel:+380673132435">+38 067 313-24-35</a></li>
-          <li><a href="mailto:r_project-build@ukr.net">r_project-build@ukr.net</a></li>
-          <li>м. Львів, вул. Шевченка, 317</li>
-          <li>Пн–Пт: 8:30 – 17:00</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>© 2007–<span data-year>2026</span> Проектно-будівельна компанія «РОМБ»</span>
-      <span>Поштова адреса: 79069, м. Львів, а/с 3471</span>
     </div>
   </div>
 </footer>

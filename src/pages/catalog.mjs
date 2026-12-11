@@ -166,6 +166,7 @@ ${ctaBand(c, { subject: `Проект: ${p.title}` })}`;
     body,
     ld,
     ogImage: imgAbs(heroImg),
+    bodyClass: 'has-overlay',
   });
 }
 

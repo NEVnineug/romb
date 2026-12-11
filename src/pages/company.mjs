@@ -13,6 +13,7 @@ ${pageHero(c, {
   eyebrow: 'Про компанію',
   title: 'Будуємо з 2007 року. Відповідаємо за кожен етап',
   lead: 'Проектно-будівельна компанія РОМБ — майстерня з усіх видів проектування та будівництва житлових, офісних, торгово-розважальних, готельних і виробничих будівель. Сьогодні це група компаній з власною технікою, виробництвом і понад сотнею штатних фахівців.',
+  image: { src: projects.find((p) => p.slug === 'parus').cover, alt: 'Житловий комплекс «Парус» у Львові, збудований компанією РОМБ' },
 })}
 
 <section class="section" aria-labelledby="about-intro">
@@ -136,6 +137,7 @@ ${pageHero(c, {
   lead: 'Ведемо об’єкт на всіх стадіях — від збору початкових даних до введення в експлуатацію. Застосовуємо новітні економічні та енергозберігаючі технології і системи.',
   extra: `<div class="btn-row"><button class="btn" type="button" data-request="Послуги: обговорити проект" data-title="Обговорити проект">Обговорити проект ${icons.arrow}</button></div>
   <nav class="chips" aria-label="Етапи робіт" style="margin-top:8px">${services.map((s) => `<a class="chip" href="#${s.slug}">${s.n} ${esc(s.title)}</a>`).join('')}</nav>`,
+  image: { src: projects.find((p) => p.slug === 'avalon-garden').cover, alt: 'Житловий комплекс «Авалон Гарден» у Львові' },
 })}
 <section class="section" style="padding-top:clamp(40px,5vw,72px)">
   <div class="container">

@@ -79,6 +79,8 @@ export const icons = {
   shield: ic('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
   doc: ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>'),
   ext: ic('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'),
+  arrowUR: ic('<path d="M7 17L17 7M8 7h9v9"/>', '0 0 24 24', ' class="arrow-ur"'),
+  chevron: ic('<path d="M6 9l6 6 6-6"/>', '0 0 24 24', ' class="chev"'),
 };
 
 // ---------- brand ----------
@@ -117,17 +119,19 @@ export const crumbsLd = (items) => ({
   itemListElement: [{ label: 'Головна', href: '' }, ...items].map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, item: `${site.domain}/${it.href}` })),
 });
 
-export const pageHero = (c, { eyebrow, title, lead, crumbItems, extra = '' }) => `
-<section class="page-hero">
+export const pageHero = (c, { eyebrow, title, lead, crumbItems, extra = '', image }) => `
+<section class="page-hero${image ? ' page-hero--media' : ''}">
   ${diamondsDeco('page-hero__deco')}
   <div class="container">
     <div class="page-hero__inner">
-      ${crumbs(c, crumbItems)}
-      ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}
-      <h1 class="h1">${title}</h1>
-      ${lead ? `<p class="lead">${lead}</p>` : ''}
-      ${extra}
+      <div class="page-hero__head">
+        ${crumbs(c, crumbItems)}
+        ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}
+        <h1 class="h1" data-split>${title}</h1>
+      </div>
+      ${lead || extra ? `<div class="page-hero__side" data-reveal>${lead ? `<p class="lead">${lead}</p>` : ''}${extra}</div>` : ''}
     </div>
+    ${image ? `<div class="page-hero__media" data-reveal="img">${img(c, image.src, { alt: image.alt, sizes: '(max-width: 1400px) 100vw, 1400px', priority: true, lazy: false })}</div>` : ''}
   </div>
 </section>`;
 
@@ -221,21 +225,15 @@ ${lds}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip-link" href="#main">Перейти до змісту</a>
-<aside class="topbar" aria-label="Швидкі посилання та контакти">
-  <div class="container">
-    <nav aria-label="Додаткова навігація">${utilLinks}</nav>
-    <div class="topbar__contacts">
-      ${site.phones.map((p) => `<a href="${p.href}">${icons.phone}${p.label}</a>`).join('')}
-      <a href="mailto:${site.email}">${icons.mail}${site.email}</a>
-    </div>
-  </div>
-</aside>
-<header class="header">
-  <div class="container header__inner">
+<header class="header" data-header>
+  <div class="header__bar">
     ${logo(c)}
-    <nav class="nav" aria-label="Головна навігація"><ul>${navLinks}</ul></nav>
+    <nav class="nav" aria-label="Головна навігація"><ul>${navLinks}<li class="nav__more"><details class="more">
+      <summary>Ще ${icons.chevron}</summary>
+      <div class="more__panel"><ul>${utilityNav.map((n) => `<li><a href="${c.u(n.href)}"${active === n.key ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('')}</ul></div>
+    </details></li></ul></nav>
     <div class="header__cta">
-      <a class="icon-btn icon-btn--phone" href="${site.phones[0].href}" aria-label="Зателефонувати ${site.phones[0].label}">${icons.phone}</a>
+      <a class="header__phone" href="${site.phones[0].href}" aria-label="Зателефонувати ${site.phones[0].label}">${icons.phone}<span>${site.phones[0].label}</span></a>
       <button class="btn btn--sm" type="button" data-request="" data-title="Зв’язатися з нами">Зв’язатися</button>
       <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Відкрити меню"><span></span></button>
     </div>
@@ -243,12 +241,12 @@ ${lds}
 </header>
 <div class="mnav" id="mnav">
   <div class="mnav__inner">
-    <ul class="mnav__main">${nav.map((n) => `<li><a href="${c.u(n.href)}"${active === n.key ? ' aria-current="page"' : ''}>${n.label}${icons.arrowR.replace('<svg', '<svg width="22" height="22"')}</a></li>`).join('')}</ul>
+    <ul class="mnav__main">${nav.map((n, i) => `<li style="--i:${i}"><a href="${c.u(n.href)}"${active === n.key ? ' aria-current="page"' : ''}><span class="mnav__n">0${i + 1}</span>${n.label}${icons.arrowUR}</a></li>`).join('')}</ul>
     <div class="mnav__sub">${utilLinks}</div>
     <div class="mnav__contacts">
       ${site.phones.map((p) => `<a href="${p.href}">${p.label}</a>`).join('')}
       <a href="mailto:${site.email}">${site.email}</a>
-      <span style="color:var(--on-dark-muted)">${site.address.short} · <span style="white-space:nowrap">Пн–Пт 8:30–17:00</span></span>
+      <span>${site.address.short} · <span style="white-space:nowrap">Пн–Пт 8:30–17:00</span></span>
     </div>
     <button class="btn" type="button" data-request="" data-title="Зв’язатися з нами">Залишити заявку ${icons.arrow}</button>
   </div>
@@ -286,33 +284,37 @@ ${footer(c)}
 export function footer(c) {
   const link = (href, label) => `<li><a href="${c.u(href)}">${label}</a></li>`;
   return `<footer class="footer on-dark">
-  <div class="container">
-    <div class="footer__top">
-      <div class="footer__about">
-        ${logo(c)}
-        <p>Проектування, будівництво та реконструкція житлових, офісних, торгових, готельних і виробничих будівель. На ринку з 2007 року.</p>
+  <div class="footer__sheet blueprint">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__about">
+          ${logo(c)}
+          <p>Проектування, будівництво та реконструкція житлових, офісних, торгових, готельних і виробничих будівель. На ринку з 2007 року.</p>
+          <button class="btn btn--white btn--sm" type="button" data-request="" data-title="Зв’язатися з нами">Залишити заявку ${icons.arrow}</button>
+        </div>
+        <div>
+          <h2>Компанія</h2>
+          <ul>${link('about/', 'Про компанію')}${link('services/', 'Послуги')}${link('projects/', 'Проекти')}${link('documents/', 'Документи та сертифікати')}</ul>
+        </div>
+        <div>
+          <h2>Корисне</h2>
+          <ul>${link('rent/', 'Оренда спецтехніки')}${link('news/', 'Новини')}${link('blog/', 'Блог')}${link('careers/', 'Вакансії')}${link('tenders/', 'Тендери')}${link('contacts/', 'Контакти')}</ul>
+        </div>
+        <div class="footer__contacts">
+          <h2>Контакти</h2>
+          <ul>
+            ${site.phones.map((p) => `<li><a class="big" href="${p.href}">${p.label}</a></li>`).join('')}
+            <li><a href="mailto:${site.email}">${site.email}</a></li>
+            <li>${site.address.short}</li>
+            <li>Пн–Пт: 8:30 – 17:00</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Компанія</h2>
-        <ul>${link('about/', 'Про компанію')}${link('services/', 'Послуги')}${link('projects/', 'Проекти')}${link('documents/', 'Документи та сертифікати')}</ul>
+      <div class="footer__word" aria-hidden="true">${logoMark('footer__mark')}<span>РОМБ</span></div>
+      <div class="footer__bottom">
+        <span>© 2007–<span data-year>2026</span> Проектно-будівельна компанія «РОМБ»</span>
+        <span>Поштова адреса: ${site.address.postal}</span>
       </div>
-      <div>
-        <h2>Корисне</h2>
-        <ul>${link('rent/', 'Оренда спецтехніки')}${link('news/', 'Новини')}${link('blog/', 'Блог')}${link('careers/', 'Вакансії')}${link('tenders/', 'Тендери')}${link('contacts/', 'Контакти')}</ul>
-      </div>
-      <div class="footer__contacts">
-        <h2>Контакти</h2>
-        <ul>
-          ${site.phones.map((p) => `<li><a class="big" href="${p.href}">${p.label}</a></li>`).join('')}
-          <li><a href="mailto:${site.email}">${site.email}</a></li>
-          <li>${site.address.short}</li>
-          <li>Пн–Пт: 8:30 – 17:00</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>© 2007–<span data-year>2026</span> Проектно-будівельна компанія «РОМБ»</span>
-      <span>Поштова адреса: ${site.address.postal}</span>
     </div>
   </div>
 </footer>`;
@@ -320,12 +322,14 @@ export function footer(c) {
 
 export const ctaBand = (c, { title = 'Обговоримо ваш проект?', text = 'Розкажіть про задачу — підготуємо пропозицію з проектування, будівництва або оренди техніки.', subject = 'Консультація' } = {}) => `
 <section class="cta-band">
-  ${diamondsDeco('cta-band__deco', { light: true }).replace('rgba(229,0,3,.55)', 'rgba(255,255,255,.5)')}
   <div class="container">
-    <div><h2 class="h2">${title}</h2><p>${text}</p></div>
-    <div class="btn-row">
-      <button class="btn btn--white" type="button" data-request="${attr(subject)}" data-title="Отримати консультацію">Отримати консультацію ${icons.arrow}</button>
-      <a class="btn btn--light" href="${site.phones[0].href}">${site.phones[0].label}</a>
+    <div class="cta-band__box" data-reveal>
+      ${diamondsDeco('cta-band__deco', { light: true }).replace('rgba(229,0,3,.55)', 'rgba(255,255,255,.5)')}
+      <div class="cta-band__text"><h2 class="cta-band__title">${title}</h2><p>${text}</p></div>
+      <div class="btn-row">
+        <button class="btn btn--white" type="button" data-request="${attr(subject)}" data-title="Отримати консультацію">Отримати консультацію ${icons.arrow}</button>
+        <a class="btn btn--light" href="${site.phones[0].href}">${icons.phone}${site.phones[0].label}</a>
+      </div>
     </div>
   </div>
 </section>`;
